@@ -137,7 +137,7 @@ To edit the content other than the "External resources" tag buttons, such as lin
 
 # Custom styles
 
-For the custom HTML portions of the site, like the About page banner, profile cards, tag tables, and Software page, we use custom HTML located in the `docs/stylesheets/extra.css` file. 
+For the custom HTML portions of the site, like the About page banner, profile cards, tag tables, and Software page, we use corresponding custom CSS located in the `docs/stylesheets/extra.css` file. 
 
 A few important styles are described below.
 
