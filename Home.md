@@ -1,6 +1,6 @@
 # Welcome to the informatics-website wiki!
 
-This site is made using the [Material for MkDocs theme](https://squidfunk.github.io/mkdocs-material/) as a base and custom HTML, CSS, and Python scripts. This wiki serves to document how the site works and how it is updated. 
+This site is made using the [Material for MkDocs theme](https://squidfunk.github.io/mkdocs-material/) as a base for the theme and structure, plus custom HTML, CSS, and Python scripts. This wiki serves to document how the site works and how it is updated. 
 
 # General description
 
@@ -12,6 +12,49 @@ This site is made using the [Material for MkDocs theme](https://squidfunk.github
 
 # Building locally to edit
 
+To edit the site and its content, first clone the repository locally as you would any other repository. Then you will need to install the `mkdocs-material` package in a Python virtual environment so that the page can be built and served on a local web server.
+
+1. Initialize the virtual environment in the `informatics-website` directory:
+
+```
+cd informatics-website
+python -m venv venv
+```
+
+2. Start the virtual environment. This step alone differs based on operating system:
+
+Unix/Mac:
+
+```
+source venv/bin/activate
+```
+
+Windows:
+
+```
+.\venv\Scripts\activate.bat
+```
+
+3. Install `mkdocs-material` and start the local server:
+
+Note that `mkdocs-material` requires Python 3.8+ and it may be a good idea to update `pip` before installing.
+
+The `mkdocs-table-reader-plugin` also needs to be installed. This is used to build the tag table pages (see below).
+
+```
+pip install mkdocs-material
+pip install mkdocs-table-reader-plugin
+mkdocs serve
+```
+
+If that works, your terminal should hang, which is good -- it means that the web server is running. The last line should be something like:
+
+```
+INFO    -  [10:30:46] Serving on http://127.0.0.1:8000/
+```
+
+Just copy the URL you see into your browser and hit Enter and you should see the site! All changes made to any files in the `docs/` folder, or any changes to the configuration file `mkdocs.yml` will automatically rebuild and refresh the site. Changes made to other files (e.g. .json files in `data/`, Markdown templates in `templates/`, generator scripts in `scripts/`) will require you to manually re-run the associated Python script in `scripts/` in another terminal window in order for the page to be rebuilt and refreshed.
+
 # Editing pages
 
 To change the navigation banner or footer of the pages, the configuration file `mkdocs.yml` should be edited.
@@ -22,7 +65,7 @@ In most cases, editing the content of a page simply means editing the Markdown f
 - `resources/index.md`
 - `resources/tags/*.md`
 
-These files all rely on data in .json format in the `data/` folder, a Markdown template in the `templates/` folder, a Python script in the `scripts/` folder to read the data and write corresponding HTML, and, for the About page (`index.md`), an HTML template in the `docs/assets/` folder to style the banner.
+These files all rely on data in .json format in the `data/` folder, a Markdown template in the `templates/` folder, and a Python script in the `scripts/` folder to read the data and write corresponding HTML. An additional HTML template in the `docs/assets/` folder is used to layout the banner for the About page (`index.md`).
 
 **This means to edit the content of these files, do not edit the Markdown file in the `docs/` folder! These changes will be overwritten when the page is built.** 
 
@@ -62,7 +105,6 @@ To edit the introductory text for each section, the section headers, and the "Wh
 
 ## Editing the Resources page: `docs/resources/index.md`
 
-
 ### Summary
 
 | Section(s)        | To edit content                | To edit style                    |
@@ -94,3 +136,146 @@ The `scripts/resources_generator.py` script also auto-generates one page for eac
 To edit the content other than the "External resources" tag buttons, such as links, headers, and text, edit the Markdown template for the Resources page: `templates/resources_template.md` These changes will then be read in when `scripts/resources_generator.py` runs and be reflected in the final site.
 
 # Custom styles
+
+For the custom HTML portions of the site, like the About page banner, profile cards, tag tables, and Software page, we use custom HTML located in the `docs/stylesheets/extra.css` file. 
+
+A few important styles are described below.
+
+## 1. The primary color scheme
+
+The main black color (actually `#262626`) is set by first setting `primary: custom` under the `palette:` section in the configuration file `mkdocs.yml`. Then, in `docs/stylesheets/extra.css`, we set the main palette with:
+
+```
+:root {
+  --md-primary-fg-color:        #262626;
+  --md-primary-fg-color--light: #ec8f9c;
+  --md-primary-fg-color--dark:  #6d1220;
+}
+```
+
+Likewise, the light color for links throughout the site is set with:
+
+```
+.md-typeset a {
+  color: #EF5552 !important;
+}
+```
+
+And the link color in the footer is set with:
+
+```
+.md-footer-meta.md-typeset a {
+  color: #ffffff !important;
+}
+```
+
+Most other colors follow the default Material theme.
+
+## 2. The CSS grid
+
+For custom CSS layouts, a grid system is used to space out elements in rows throughout the site. This is specified under the _/* Grid */_ heading in `docs/stylesheets/extra.css`.
+
+Briefly, the grid has a class, `row`, which fills 100% the width of its parent element. Within each `row` one can then place one or more `col-N-24` elements, where **N** is any integer between 0 and 24. As long as the **N**'s of each element within a `row` add up to 24, then the content should fit nicely within the width of the `row`'s parent.
+
+For example:
+
+```
+
+<div class="row">
+    <div class="col-2-24"></div>
+    <div class="col-8-24"></div>
+    <div class="col-4-24"></div>
+    <div class="col-8-24"></div>
+    <div class="col-2-24"></div>
+</div>
+
+```
+
+This grid is used as the basis for all custom HTML layouts throughout the site.
+
+## 3. Page Navigation and Table of Contents columns
+
+By default, the Material theme brackets page content with a Navigation column on the left and a Table of Contents column on the right.
+
+Navigation shows the directory structure as links from the current page, while the Table of Contents shows links for each header in the page.
+
+Throughout the site, we have disabled the Navigation column and shifted the Table of Contents to the left side of the content. This is done within the Markdown file of each page (or its template) as follows:
+
+1. To disable the Navigation column, add this as a _header_ in the Markdown file:
+
+```
+---
+hide:
+    - navigation
+---
+```
+
+2. To move the Table of Contents to the left, add this CSS snippet just below the _header_ in the Markdown file:
+
+```
+<style>
+    .md-sidebar--secondary {
+        order: 0;
+    }
+</style>
+```
+
+## 4. Banner background image on main page (`docs/index.md`)
+
+Recall that the main page `docs/index.md` is generated via a Markdown template, HTML template, and Python script. To change the background image in the banner, one needs to edit the HTML template for the banner: `docs/assets/home.html`.
+
+In that file, find the embedded CSS styles for the class `.banner-row-container` and edit that path to the `background-image`:
+
+```
+.banner-row-container {
+    .
+    .
+    .
+    background-image: url(img/banners/IMG_7404.jpg);
+    .
+    .
+    .
+}
+```
+
+## 5. Responsive styles for smaller screens (mobile)
+
+The Material for mkdocs theme is already responsive and changes styles and content depending on the size of the viewport.
+
+For our custom styles, you will notice that many classes have two entries in `docs/stylesheets/extra.css`, usually with one being under a `@media` tag. For example:
+
+```
+.software-logo-cont {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@media (max-width: 1025px) {
+  .software-logo-cont {
+    min-height: 10vh;
+  }
+}
+```
+
+This means that for viewports with a width greater than 1025px, which is most desktop and laptop screens today, the first set of styles are applied. However, once the viewport width is less than 1025px, a new set of styles are applied. These styles may overwrite styles for the larger screen, or simply apply new rules to the element.
+
+In the case of the example above, elements of class `.software-logo-cont` will keep their `display:`, `justify-content:`, and `align-items:` rules when the viewport is below 1025px, however a new rule will be applied in addition to those rules that says the minimum height of the element should be 10% of the vertical height of the viewport (`min-height: 10vh;`).
+
+# Important configuration settings in `mkdocs.yml`
+
+* `site_name: Harvard FAS Informatics Group` sets the name that appears in the upper left of all pages.
+* `copyright: © 2023 | Harvard FAS Informatics` sets the copyright text to appear in the footer.
+* `- navigation.tabs.sticky` under `theme: features:` ensures that the navigation banner links stay at the top of the page while scrolling.
+* `favicon: img/Icon_bw.png` under `theme:` sets the image that appears next to the site name in a browser's tab.
+* `logo: img/fas-shield-logo.png` under `theme:` sets the image that appears next to the site name in the upper left of each page.
+* Under `hooks:` are all the custom scripts that will be run when the page is built.
+* Under `extra: social:` are the links and associated icons that will appear in the footer of each page.
+* `home_cover_image: img/Icon_bw.png` is the logo that will appear in the banner on the main page (currently DISABLED in `docs/assets/home.html`).
+* `home_tagline: FAS Informatics` is the main title text that will appear in the banner on the main page.
+* `home_description: Bioinformatics training, collaboration, and research` is the sub-title text that will appear in the banner on the main page.
+* `home_button` settings control the text and links of the buttons in the banner on the main page.
+
+
+
+
