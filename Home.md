@@ -143,6 +143,8 @@ If you would also like your own personal profile page, feel free to create one i
 
 Once your page is created, add the path to the page as the "link" in your entry in `data/people/people.json`. Your profile card will now link to that page when the site is built!
 
+Alternatively, if you maintain your own website outside of the Informatics website domain, simply add that URL as the "link" in your entry in `data/people/people.json`. Your profile card will then link out to your site.
+
 # Custom styles
 
 For the custom HTML portions of the site, like the About page banner, profile cards, Resources page, tag tables, and Software page, we use corresponding custom CSS located in the `docs/stylesheets/extra.css` file. 
