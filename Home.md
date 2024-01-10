@@ -347,6 +347,10 @@ or inline on a Markdown file, as in the Contact page:
 
 See [this section of the Material docs](https://squidfunk.github.io/mkdocs-material/setup/changing-the-logo-and-icons/#customization) for more information on using custom icons.
 
+### "Icons" in the profile cards
+
+Though the links to an individual's Google Scholar or github page in their profile card on the About page look like icons, they are actually images (see `docs/img/icons/`). This is because of all the extra custom styles applied to them.
+
 # Notable configuration settings in `mkdocs.yml`
 
 * `site_name: Harvard FAS Informatics Group` sets the name that appears in the upper left of all pages.
