@@ -35,15 +35,23 @@ Windows:
 .\venv\Scripts\activate.bat
 ```
 
-3. Install `mkdocs-material` and start the local server:
+3. **One-time only**, Install mkdocs-material and necessary plugins:
 
 Note that `mkdocs-material` requires Python 3.8+ and it may be a good idea to update `pip` before installing.
 
 The `mkdocs-table-reader-plugin` also needs to be installed. This is used to build the tag table pages (see below).
 
+And the `mkdocs-jupyter` plugin needs to be installed for some of the workshops.
+
 ```
 pip install mkdocs-material
 pip install mkdocs-table-reader-plugin
+pip install mkdocs-jupyter
+```
+
+3. Start the local server:
+
+```
 mkdocs serve
 ```
 
