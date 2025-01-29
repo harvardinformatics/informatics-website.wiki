@@ -1,6 +1,8 @@
+# Welcome to the informatics-website wiki!
+
 This site is made using the [Material for MkDocs theme](https://squidfunk.github.io/mkdocs-material/) as a base for the theme and structure, plus custom HTML, CSS, and Python scripts. This wiki serves to document how the site works and how it is updated. 
 
-# General description
+## General description
 
 This is a description of the structure of the site directory and the contents of its sub-folders.
 
