@@ -4,11 +4,11 @@ A few important styles are described below.
 
 # 1. The primary color scheme
 
-The main black color (actually `#262626`) is set by first setting `primary: custom` under the `palette:` section in the configuration file `mkdocs.yml`. Then, in `docs/stylesheets/extra.css`, we set the main palette with:
+The main black color (actually `#1e1e1e`) is set by first setting `primary: custom` under the `palette:` section in the configuration file `mkdocs.yml`. Then, in `docs/stylesheets/extra.css`, we set the main palette with:
 
 ```
 :root {
-  --md-primary-fg-color:        #262626;
+  --md-primary-fg-color:        #1e1e1e;
   --md-primary-fg-color--light: #ec8f9c;
   --md-primary-fg-color--dark:  #6d1220;
 }
