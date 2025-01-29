@@ -1,3 +1,5 @@
+# Most pages
+
 To change the navigation banner or footer of the pages, the configuration file `mkdocs.yml` should be edited.
 
 In most cases, editing the content of a page simply means editing the Markdown file in the `docs/` folder, however there are some exceptions:
