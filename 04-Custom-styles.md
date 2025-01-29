@@ -83,9 +83,43 @@ hide:
 
 # 4. Banner background image on main page (`docs/index.md`)
 
-Recall that the main page `docs/index.md` is generated via a Markdown template, HTML template, and Python script. To change the background image in the banner, one needs to edit the HTML template for the banner: `docs/assets/home.html`.
+Recall that the main page `docs/index.md` is generated via a Markdown template, HTML template, and Python script. To change the background image in the banner, one needs to edit the HTML template for the banner: `docs/assets/home.html`. 
 
-In that file, find the embedded CSS styles for the class `.banner-row-container` and edit that path to the `background-image`:
+The banner is selected randomly from a set of possible images using a small embedded Javascript script at the end of the file:
+
+```
+<script>
+    // Array of image paths
+    var images = [
+        {path: 'img/banners/IMG_1445.jpg', position: 'center 25%'}, 
+        {path: 'img/banners/IMG_1867.jpg', position: 'center 15%'},
+        {path: 'img/banners/IMG_2171.jpg', position: 'center 13%'},
+        {path: 'img/banners/IMG_2177.jpg', position: 'center 70%'},
+        {path: 'img/banners/IMG_3075.jpg', position: 'center 48%'},
+        {path: 'img/banners/IMG_6113.jpg', position: 'center 75%'},
+        {path: 'img/banners/IMG_6203.jpg', position: 'center 50%'},
+        {path: 'img/banners/IMG_7402-HDR.jpg', position: 'center 50%'},
+        {path: 'img/banners/IMG_7404.jpg', position: 'center 50%'}
+    ];
+    
+    // Generate a random index
+    var index = Math.floor(Math.random() * images.length);
+    
+    // Select an image path
+    var image = images[index];
+    
+    // Set the background image
+    var banner = document.querySelector('.banner-row-container');
+    banner.style.backgroundImage = 'url(' + image.path + ')';
+    banner.style.backgroundPosition = image.position;
+</script>
+```
+
+Note the `position: 'center N%` that has been applied to each image to make it appear nicely. This was done manually by trial and error.
+
+## Default background image if JavaScript is disabled
+
+In the case that Javascript is disabled, a default background image is set in the `<style>` section. Specifically in the `.banner-row-container` class. To edit the default image, simply edit the path set in the `background-image:` attribute to another file:
 
 ```
 .banner-row-container {
