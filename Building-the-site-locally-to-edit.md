@@ -1,5 +1,3 @@
-# Building the website locally to edit
-
 To edit the site and its content, first clone the repository locally as you would any other repository. Then you will need to install the `mkdocs-material` package in a Python virtual environment so that the page can be built and served on a local web server.
 
 1. Initialize the virtual environment in the `informatics-website` directory:
