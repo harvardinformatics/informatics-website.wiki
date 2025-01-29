@@ -99,11 +99,71 @@ In that file, find the embedded CSS styles for the class `.banner-row-container`
 }
 ```
 
-# 5. Responsive styles for smaller screens (mobile)
+# 5. Responsive styles for varying screen sizes
 
-The Material for mkdocs theme is already responsive and changes styles and content depending on the size of the viewport.
+The Material for mkdocs theme is already mostly responsive and changes styles and content depending on the size of the viewport, however we have made a few changes. 
 
-For our custom styles, you will notice that many classes have two entries in `docs/stylesheets/extra.css`, usually with one being under a `@media` tag. For example:
+## `@media` tags explained
+
+CSS `@media` tags are used to **conditionally change styles based on the dimensions of the screen or window** for specified HTML elements. This allows for responsive web design. These are used frequently in `docs/stylesheets/extra.css`, so this section gives a general explanation of how they are used, and a few specific examples for the site are provided in the subsequent sections.
+
+For any website element, styles are applied based on its *class* or *id*. For example, a div element may be of class `example`, written in the HTML as:
+
+```
+<div class="example">content</div>
+```
+
+In our stylesheet, we can apply various styles to all elements of this class:
+
+```
+.example {
+  width: 80%;
+  border: 1px solid black;
+  background-color: #ececec;
+}
+```
+
+These will be used as the default styles for the `example` class. If we want to **conditionally change these styles** based on the dimensions of the screen or window, we can do the following:
+
+```
+@media (max-width:1600px) {
+  .example {
+    width: 95%;
+  }
+}
+```
+
+This means that for screens **smaller than 1600px**, the `width:` attribute will be changed to 95%, and all elements of class `example` will take up more screen space (relative to their parent element). The opposite can be achieved using the `min-width` setting (*GWCT: though I generally like to work from bigger screens to smaller ones with the default styles being for the largest screen and the media tags working their way down to smaller screens*).
+
+All styles not changed in the `@media` tag will retain their default settings.
+
+## Main content width
+
+The default styles set the main content width to 80%, suitable for large screens. This can be found in `docs/stylesheets/extra.css`:
+
+```
+.md-main__inner { 
+  width: 80% !important;
+  max-width: 80% !important;
+}
+```
+
+When the viewport shrinks to be smalled than 1600px in width, the content will take up more of the screen:
+
+```
+@media (max-width: 1600px) {
+  .md-main__inner {
+    width: 95% !important;
+    max-width: 95% !important;
+  }
+}
+```
+
+This is so we maximize our content width and minimize wasted whitespace at the edge of screens, however we do want to prevent content from being too wide on bigger screens.
+
+## Other styles for smaller (mobile) screens
+
+Some other styles have media tags for even smaller screens, usually < 1025px, for better viewing on mobile devices. For example:
 
 ```
 .software-logo-cont {
@@ -119,6 +179,5 @@ For our custom styles, you will notice that many classes have two entries in `do
 }
 ```
 
-This means that for viewports with a width greater than 1025px, which is most desktop and laptop screens today, the first set of styles are applied. However, once the viewport width is less than 1025px, a new set of styles are applied. These styles may overwrite styles for the larger screen, or simply apply new rules to the element.
-
 In the case of the example above, elements of class `.software-logo-cont` will keep their `display:`, `justify-content:`, and `align-items:` rules when the viewport is below 1025px, however a new rule will be applied in addition to those rules that says the minimum height of the element should be 10% of the vertical height of the viewport (`min-height: 10vh;`).
+
