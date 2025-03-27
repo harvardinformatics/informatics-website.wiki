@@ -21,7 +21,7 @@ Windows:
 .\venv\Scripts\activate.bat
 ```
 
-3. **One-time only**, Install mkdocs-material and necessary plugins:
+**2.5. One-time only**, Install mkdocs-material and necessary plugins:
 
 Note that `mkdocs-material` requires Python 3.8+ and it may be a good idea to update `pip` before installing.
 
