@@ -10,7 +10,7 @@ Icons refer to images or decorated text that appear in-line with other text and 
 
 ### Specifying icons in the footer
 
-For some of the icons in the footer and on the Contact page, we use icon sets that are bundled with the Material theme. See [their docs](https://squidfunk.github.io/mkdocs-material/reference/icons-emojis/) for more information.
+For some of the icons in the footer and on the Contact page, we use icon sets that are bundled with the Material theme. See [their docs](https://squidfunk.github.io/mkdocs-material/reference/icons-emojis/) for more information, including a great search bar the brings up the image of the icon as well as the code to use it in the site.
 
 For the footer icons, these are set in the `mkdocs.yml` configuration file under `extra: social:`. In this section you specify entries that will appear in the footer with both an icon and a link, e.g.:
 
@@ -32,6 +32,8 @@ You can also use these bundled icons directly in Markdown files, as we do on the
 ```
 :fontawesome-brands-slack:
 ```
+
+This syntax is provided in the nice [icon search bar in the Material for mkdocs documentation](https://squidfunk.github.io/mkdocs-material/reference/icons-emojis/).
 
 In this case, the icon path is bracketed by colons (`:`), and slashes (`/`) are replaced with dashes (`-`).
 
