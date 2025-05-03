@@ -1,3 +1,5 @@
+## Settings table
+
 | Setting                                      | Description                                                                                       |
 |----------------------------------------------|---------------------------------------------------------------------------------------------------|
 | `site_name: Harvard FAS Informatics Group`   | Sets the name that appears in the upper left of all pages.                                        |
