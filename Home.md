@@ -24,4 +24,5 @@ Below are links to the sub-pages of this wiki that describe various parts of the
 4. [[Custom styles|04-Custom-styles]]
 5. [[Images and Icons|05-Images-and-icons]]
 6. [[Notable configuration settings in mkdocs.yml|06-Notable-configuration-settings-in-mkdocs.yml]]
+7. [[Link checker|07-link-checker]]
 
