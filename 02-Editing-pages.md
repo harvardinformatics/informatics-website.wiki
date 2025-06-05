@@ -86,7 +86,7 @@ The previous events page tracks all of our past workshops and events. The lists 
 
 > ⚠️ **Warning:** Opening and saving these files with Excel will mess with the date formatting! Not tragic, but I like the dates formatted the way they are.
 
-To add an event, simply open the appropriate year file in your favorite text editor (preferably not excel, as mentioned above), and input your data. The **Event type** is indicated by an icon, and you should put the MkDocs shortcut string to the icon directly in the csv. After you update the data tables, you will have to manually trigger a site rebuild (by making an unnoticeable change in `mkdocs.yml` a file in `docs/`) to see the new event show up on the page.
+To add an event, simply open the appropriate year file in your favorite text editor (preferably not excel, as mentioned above), and input your data. The **Event type** is indicated by an icon (see [[Images and Icons|05-Images-and-icons]]), and you should put the MkDocs shortcut string to the icon directly in the csv. After you update the data tables, you will have to manually trigger a site rebuild (by making an unnoticeable change in `mkdocs.yml` a file in `docs/`) to see the new event show up on the page.
 
 ##### _Event type icons_
 
