@@ -7,6 +7,8 @@ In most cases, editing the content of a page simply means editing the Markdown f
 - `index.md`
 - `resources/index.md`
 - `resources/tags/*.md`
+- events-workshops/previous-events.md
+- workshops/ (see Workshops as Submodules)
 
 These files all rely on data in .json format in the `data/` folder, a Markdown template in the `templates/` folder, and a Python script in the `scripts/` folder to read the data and write corresponding HTML. An additional HTML template in the `docs/assets/` folder is used to layout the banner for the About page (`index.md`).
 
@@ -77,3 +79,24 @@ The `scripts/resources_generator.py` script also auto-generates one page for eac
 ## 3. Editing other content on the Resources page:
 
 To edit the content other than the "External resources" tag buttons, such as links, headers, and text, edit the Markdown template for the Resources page: `templates/resources_template.md` These changes will then be read in when `scripts/resources_generator.py` runs and be reflected in the final site.
+
+# Editing the Previous Events page: `docs/events-workshops/previous-events.md`
+
+The previous events page tracks all of our past workshops and events. The lists of events are stored as .csv files in `data/previous-events/<year>.csv`
+
+> ⚠️ **Warning:** Opening and saving these files with Excel will mess with the date formatting! Not tragic, but I like the dates formatted the way they are.
+
+To add an event, simply open the appropriate year file in your favorite text editor (preferably not excel, as mentioned above), and input your data. The **Event type** is indicated by an icon, and you should put the MkDocs shortcut string to the icon directly in the csv. After you update the data tables, you will have to manually trigger a site rebuild (by making an unnoticeable change in `mkdocs.yml` a file in `docs/`) to see the new event show up on the page.
+
+##### _Event type icons_
+
+| Event type          | Icon shortcut string            |
+| ------------------- | ------------------------------- |
+| Workshop            | :material-tools:                |
+| Short training      | :material-monitor-account:      |
+| Special event       | :material-star-plus-outline:    |
+| Programming & Pizza | :fontawesome-solid-pizza-slice: |
+
+There is also some custom CSS at the top of the page to disable some of the MkDocs table formatting and add some custom formatting. You can generally ignore this.
+
+
