@@ -7,8 +7,8 @@ In most cases, editing the content of a page simply means editing the Markdown f
 - `index.md`
 - `resources/index.md`
 - `resources/tags/*.md`
-- events-workshops/previous-events.md
-- workshops/ (see Workshops as Submodules)
+- `events-workshops/previous-events.md`
+- `workshops/` (see [[Workshops as submodules|03-Workshops-as-submodules]] for more info)
 
 These files all rely on data in .json format in the `data/` folder, a Markdown template in the `templates/` folder, and a Python script in the `scripts/` folder to read the data and write corresponding HTML. An additional HTML template in the `docs/assets/` folder is used to layout the banner for the About page (`index.md`).
 
