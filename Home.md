@@ -20,9 +20,10 @@ Below are links to the sub-pages of this wiki that describe various parts of the
 
 1. [[Building the site locally to edit|01-Building-the-site-locally-to-edit]]
 2. [[Editing pages|02-Editing-pages]]
-3. [[Creating your own profile page|03-Creating-your-own-profile-page]]
-4. [[Custom styles|04-Custom-styles]]
-5. [[Images and Icons|05-Images-and-icons]]
-6. [[Notable configuration settings in mkdocs.yml|06-Notable-configuration-settings-in-mkdocs.yml]]
-7. [[Link checker|07-link-checker]]
+3. [[Workshops as submodules|03-Workshops-as-submodules]]
+4. [[Creating your own profile page|04-Creating-your-own-profile-page]]
+5. [[Custom styles|05-Custom-styles]]
+6. [[Images and Icons|06-Images-and-icons]]
+7. [[Notable configuration settings in mkdocs.yml|07-Notable-configuration-settings-in-mkdocs.yml]]
+8. [[Link checker|08-link-checker]]
 
