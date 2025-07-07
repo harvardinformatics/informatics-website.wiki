@@ -5,16 +5,78 @@ To change the navigation banner or footer of the pages, the configuration file `
 In most cases, editing the content of a page simply means editing the Markdown file in the `docs/` folder, however there are some exceptions:
 
 - `index.md`
-- `resources/index.md`
-- `resources/tags/*.md`
+- Profile pages
+- Tag pages
 - `events-workshops/previous-events.md`
 - `workshops/` (see [[Workshops as submodules|03-Workshops-as-submodules]] for more info)
 
-These files all rely on data in .json format in the `data/` folder, a Markdown template in the `templates/` folder, and a Python script in the `scripts/` folder to read the data and write corresponding HTML. An additional HTML template in the `docs/assets/` folder is used to layout the banner for the About page (`index.md`).
+These files all rely in some way on data in the `data/` folder, a template in the `templates/` folder, or a Python script in the `scripts/` folder to read the data and write corresponding HTML.
 
-**This means to edit the content of these files, do not edit the Markdown file in the `docs/` folder! These changes will be overwritten when the page is built.** 
+We'll explain these files more below, but first some notes about standard parts of the regular pages.
 
-Below we describe how to edit the content of these files.
+## Titles and descriptions
+
+Markdown pages should have front-matter describing them. This front-matter may also be used for other parts of the page build. The most basic info should be a page **title**, but a short **description** should also be provided for search engine optimization and social cards (forthcoming).
+
+``` markdown
+---
+title: Page title
+description: This page has some content related to various things
+---
+```
+
+Here, the value of the title will be used as:
+
+1. The level 1 header for the page
+2. Replacement of the group name in the navigation banner as the site scrolls
+3. The title of the browser window or tab
+
+If the page has a separated level 1 header (`# This is a level 1 header`), then that will be used instead as the level 1 header, but the value of the `title:` in the front-matter will still be used in the navigation banner and tab or window.
+
+## Authors and author rows
+
+Authors may also be listed in the front-matter:
+
+``` markdown
+author: John Doe
+```
+
+or
+
+``` markdown
+authors:
+    - John Doe
+    - Jane Doe
+```
+
+This is useful if we want to add an author row to the page that displays the profile image and name (if there are fewer than 4 authors) of each author. To add the author row, make sure the authors are specified exactly as above in the markdown's front-matter, and then add this to the markdown page content:
+
+``` markdown
+{{ author_row(page) }}
+```
+
+This is a Jinja call to a macro located in `scripts/macros.py` that uses the `mkdocs-macros` plugin to run this code as the site is built and insert the resulting HTML into the page. This macro depends on the data in `data/people/people.json` to look-up a person's profile image and profile page URL.
+
+The author row also adds text that shows when the page was last updated using the `mkdocs-git-revision-date-localized` plugin.
+
+The author row can be added anywhere in the page, but the best place is usually the top of the page.
+
+### Changing the author row header
+
+By default, the header of the author row is **Author:** or **Authors:**. This can be changed by using the `author_header:` setting in the page's front-matter:
+
+``` markdown
+authors:
+    - John Doe
+    - Jane Doe
+author_header: Workshop developers
+```
+
+This will add the author row with the label **Workshop developers:**
+
+### Author row styles
+
+Author row styles can be edited in `docs/css/author-row.css`
 
 # Editing the About (home) page: `docs/index.md`
 
@@ -22,15 +84,15 @@ Below we describe how to edit the content of these files.
 
 | Section(s)        | To edit content                | To edit style                    |
 |-------------------|--------------------------------|----------------------------------|
-| Navigation bar    | `mkdocs.yml`                   | `mkdocs.yml`, `docs/stylesheets/extra.css` |
-| Banner image      | `docs/assets/home.html`, `mkdocs.yml` | `docs/assets/home.html`, `docs/stylesheets/extra.css` |
-| Introductory text, section headers, "Where to Find Us"   | `templates/about_template.md`  | (no custom styles) |
-| Profile cards     | `data/people/people.json`, `scripts/about_generator.py` | `docs/stylesheets/extra.css` |
-| Footer | `mkdocs.yml` | `mkdocs.yml`, `docs/stylesheets/extra.css` |
+| Navigation bar    | `mkdocs.yml`                   | `mkdocs.yml`, `docs/css/extra.css` |
+| Banner image      | `docs/assets/home.html`, `mkdocs.yml` | `docs/assets/home.html`, `docs/css/banner.css` |
+| Introductory text, section headers, "Where to Find Us"   | `templates/about_template.md`  | `docs/css/extra.css |
+| Profile cards     | `data/people/people.json`, `scripts/about_generator.py`, `templates/active-cards.html`, `templates/alumni-cards.html` | `docs/css/cards.css` |
+| Footer | `mkdocs.yml` | `mkdocs.yml`, `docs/css/extra.css` |
 
 ## 1. To edit the **main banner** (background image and buttons):
 
-The layout and style of this section is controlled by the raw HTML in `docs/assets/home.html`. It modifies the Material for Mkdocs [base.html](https://github.com/squidfunk/mkdocs-material/blob/6b690e9acdf2b4ae10f2299309de231f6796ba30/src/templates/base.html) (Path in Material repo: `src/templates/base.html`) template. This file contains the special section `{% block hero %}`, which lets us add raw HTML content and styles between the navigation bar and the main content of the page. Some CSS is contained within this file because moving it to the extra stylesheet did not seem to work. Other styles are contained in `docs/stylsheets/extra.css`.
+The layout and style of this section is controlled by the raw HTML in `docs/assets/home.html`. It modifies the Material for Mkdocs [base.html](https://github.com/squidfunk/mkdocs-material/blob/6b690e9acdf2b4ae10f2299309de231f6796ba30/src/templates/base.html) (Path in Material repo: `src/templates/base.html`) template. This file contains the special section `{% block hero %}`, which lets us add raw HTML content and styles between the navigation bar and the main content of the page. Some CSS is contained within this file because moving it to the extra stylesheet did not seem to work. Other styles are contained in `docs/css/banner.css`.
 
 This section is set up as a simple grid with a background image and a transparent overlay that contains sub-grids for the buttons and space for a possible logo.
 
@@ -38,11 +100,13 @@ The button links and contents are currently set in the main configuration file, 
 
 ## 2. To edit the profile cards:
 
-Profile cards are automatically added based on the entries in `data/people/people.json`. To add a person, simply add an entry in that file. People are ordered first by the department: ["Bioinformatics", "Software Operations"] and then by their title: ["Director", "Senior Bioinformatics Scientist", "Postdoctoral Researchers"] for Bioinformatics and ["Director", "Staff"] for Software Operations. Make sure each person has the status "active" or "moved".
+Profile cards are automatically added based on the entries in `data/people/people.json`. To add a person, simply add an entry in that file. People are ordered first by the department: ["Bioinformatics", "Software Operations"] and then by their title: ["Director", "Senior Bioinformatics Scientist", "Postdoctoral Researchers"]. Make sure each person has the status "active" or "moved".
 
-To edit the HTML layout of the cards, edit `scripts/about_generator.py`. This script reads the profiles from `data/people/people.json` and inserts HTML into `templates/about_template.md`
+The cards are generated by `scripts/about_generator.py` during site build with the `mkdocs-gen-files` plugin. This script reads the profiles from `data/people/people.json` and inserts HTML into `templates/about_template.md` using the card templates listed below.
 
-To edit the style of the cards, edit `docs/stylesheets/extra.css`. See styles under _/* Profile cards */_ and _/* Contact logo grid styles */_.
+To edit the HTML layout of the cards, edit the templates `templates/active-cards.html` and `templates-alumni-cards.html`. 
+
+To edit the style of the cards and their layout on the page, edit `docs/css/cards.css`.
 
 ## 3. To edit other content on this page:
 
@@ -50,35 +114,29 @@ To edit the introductory text for each section, the section headers, and the "Wh
 
 # Editing the Resources page: `docs/resources/index.md`
 
-## Summary
+**The resources page is no longer generated through a template and a script. Edit this file directly to edit the content**
 
-| Section(s)        | To edit content                | To edit style                    |
-|-------------------|--------------------------------|----------------------------------|
-| Navigation bar    | `mkdocs.yml`                   | `mkdocs.yml`, `docs/stylesheets/extra.css` |
-| Section headers, "Workshops" and associated text   | `templates/resources_template.md`  | (no custom styles) |
-| Tag buttons     | `data/resources/resources.json`, `scripts/resources_generator.py` | `docs/stylesheets/extra.css` |
-| Footer | `mkdocs.yml` | `mkdocs.yml`, `docs/stylesheets/extra.css` |
-| Individual tag table pages (`docs/resources/tags/*.md`) | `data/resources/resources.json`, `scripts/resources_generator.py`, `templates/tag_table_template.md` | `docs/stylesheets/extra.css` |
+The tag index table for External resources is generated through Jinja in the markdown and macros in `scripts/macros.py`. The `get_resources()` macro loads the link data and it is then processed on the markdown page with Jinja. This occurs on site build.
 
-## 1. To edit the "External resources" tag buttons:
+To edit the styles of the tag index table, edit `docs/css/tags.css` under the "Tag index table styles" comment.
 
-External resources are housed in the `data/resources/resources.json` file. This file is structured to contain both the "links" and the "tags" as top-levels of the data structure.
+# Editing the tag pages: `docs/resources/tags/*`
+
+External resources are housed in the `data/resources/resources.json` file. This file is structured to contain both the "links" and the "tags" as top-levels of the data structure. Each **tag** will have a page created automatically containing a table with every **link** that contains that tag.
 
 To add or edit an external resources, edit this file under the "links" level, using the template entry within the file.
 
 **IMPORTANT: If you add an external resources with a new tag, also add the tag under the "tags" level.**
 
-To edit the HTML layout of the tag buttons, edit `scripts/resources_generator.py`. This script reads the tags from `data/resources/resources.json` and inserts HTML into `templates/resources_template.md`.
+The tag pages are then generated on site build with the `scripts/tags_generator.py` script. This uses the `mkdocs-gen-files` plugin. To edit the layout of this page, edit the in-line template in the script. To edit the styles on the tag pages, edit `docs/css/tags.css` under the "Individual tag page table styles" comment.
 
-To edit the style of the buttons, edit `docs/stylesheets/extra.css`. See styles under _/* Tag link styles */_. 
+# Editing profile pages: `docs/people/firstname-lastname.md`
 
-## 2. To generate the tag tables (`docs/resources/tags/*.md`)
+Profile pages are generated on site build with the `mkdocs-gen-files` plugin using the `templates/profile_template.md` template and the `scripts/profile_generator.py` script. The script reads data from `data/people/people.json` and inserts relevant information into the template. It also reads through every markdown file in `docs/` to gather pages authored by each person (as denoted by the `authors:` front-matter entry) to generate links to each one.
 
-The `scripts/resources_generator.py` script also auto-generates one page for each tag by writing all links with the same tag to .csv files in `data/resources/tag-csv/`. These are then each read into their own page using the `templates/tag_table_template.md` Markdown template, which uses the `{{read.csv()}}` function from the `mkdocs-table-reader-plugin` (see `requirements.txt`) to automatically format the tables within Markdown. Most of the table formatting is done by this plugin, but to edit the HTML and styles of the tag link buttons, edit `docs/stylesheets/extra.css`. See styles under _/* Table styles */_ and _/* Tag link styles */_.
+## Editing bios
 
-## 3. Editing other content on the Resources page:
-
-To edit the content other than the "External resources" tag buttons, such as links, headers, and text, edit the Markdown template for the Resources page: `templates/resources_template.md` These changes will then be read in when `scripts/resources_generator.py` runs and be reflected in the final site.
+By default, only the short blurb in a person's `data/people/people.json` entry under the `profile:` key is used as a bio on a profile page. However, any markdown formatted text can be used instead by placing a file named `firstname-lastname.md` in the `data/people/bios/` folder (*e.g.* `data/people/bios/gregg-thomas.md`). If this file exists, the text and markdown formatting from it will be used instead of the blurb from the .json file.
 
 # Editing the Previous Events page: `docs/events-workshops/previous-events.md`
 
@@ -86,7 +144,7 @@ The previous events page tracks all of our past workshops and events. The lists 
 
 > ⚠️ **Warning:** Opening and saving these files with Excel will mess with the date formatting! Not tragic, but I like the dates formatted the way they are.
 
-To add an event, simply open the appropriate year file in your favorite text editor (preferably not excel, as mentioned above), and input your data. The **Event type** is indicated by an icon (see [[Images and Icons|07-Images-and-icons]]), and you should put the MkDocs shortcut string to the icon directly in the csv. After you update the data tables, you will have to manually trigger a site rebuild (by making an unnoticeable change in `mkdocs.yml` a file in `docs/`) to see the new event show up on the page.
+To add an event, simply open the appropriate year file in your favorite text editor (**preferably not excel, as mentioned above**), and input your data. The **Event type** is indicated by an icon (see [[Images and Icons|07-Images-and-icons]]), and you should put the MkDocs shortcut string to the icon directly in the csv. After you update the data tables, you will have to manually trigger a site rebuild (by making an unnoticeable change in `mkdocs.yml` a file in `docs/`) to see the new event show up on the page.
 
 ##### _Event type icons_
 
@@ -97,6 +155,6 @@ To add an event, simply open the appropriate year file in your favorite text edi
 | Special event       | `:material-star-plus-outline:`    |
 | Programming & Pizza | `:fontawesome-solid-pizza-slice:` |
 
-There is also some custom CSS at the top of the page to disable some of the MkDocs table formatting and add some custom formatting. You can generally ignore this.
+There is also some custom CSS at the bottom of the page to disable some of the MkDocs table formatting and add some custom formatting. You can generally ignore this.
 
 
