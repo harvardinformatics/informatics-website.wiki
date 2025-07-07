@@ -1,10 +1,10 @@
-For the custom HTML portions of the site, like the About page banner, profile cards, Resources page, tag tables, and Software page, we use corresponding custom CSS located in the `docs/stylesheets/extra.css` file. 
+For the custom HTML portions of the site, like the About page banner, profile cards, Resources page, tag tables, and Software page, we use corresponding custom CSS located in the `docs/css` folder. Several CSS files exist with file names describing what they style (*e.g.* `docs/css/author-row.css` styles the author rows). Any shared or miscellaneous styles are located in `docs/css/extra.css`.
 
 A few important styles are described below.
 
 # 1. The primary color scheme
 
-The main black color (actually `#1e1e1e`) is set by first setting `primary: custom` under the `palette:` section in the configuration file `mkdocs.yml`. Then, in `docs/stylesheets/extra.css`, we set the main palette with:
+The main black color (actually `#1e1e1e`) is set by first setting `primary: custom` under the `palette:` section in the configuration file `mkdocs.yml`. Then, in `docs/css/extra.css`, we set the main palette with:
 
 ```
 :root {
@@ -34,7 +34,7 @@ Most other colors follow the default Material theme.
 
 # 2. The CSS grid
 
-For custom CSS layouts, a grid system is used to space out elements in rows throughout the site. This is specified under the _/* Grid */_ heading in `docs/stylesheets/extra.css`.
+For certain custom CSS layouts, a grid system is used to space out elements in rows throughout the site. This is specified in `docs/css/grid.css`.
 
 Briefly, the grid has a class, `row`, which fills 100% the width of its parent element. Within each `row` one can then place one or more `col-N-24` elements, where **N** is any integer between 0 and 24. As long as the **N**'s of each element within a `row` add up to 24, then the content should fit nicely within the width of the `row`'s parent.
 
@@ -52,7 +52,7 @@ For example:
 
 ```
 
-This grid is used as the basis for all custom HTML layouts throughout the site.
+This grid is used as the basis for some custom HTML layouts throughout the site (*e.g.* the Software page).
 
 # 3. Page Navigation and Table of Contents columns
 
@@ -60,35 +60,30 @@ By default, the Material theme brackets page content with a Navigation column on
 
 Navigation shows the directory structure as links from the current page, while the Table of Contents shows links for each header in the page.
 
-Throughout the site, we have disabled the Navigation column and shifted the Table of Contents to the left side of the content. This is done within the Markdown file of each page (or its template) as follows:
+Throughout the site, we have disabled the Navigation column and shifted the Table of Contents to the left side of the content. This is done in `docs/css/extra.css`:
 
 1. To disable the Navigation column, add this as a _header_ in the Markdown file:
 
-```
----
-hide:
-    - navigation
----
-```
+``` css
+.md-sidebar--primary {
+  display: none;
+}
+/* Removes the Navigation sidebar */
 
-2. To move the Table of Contents to the left, add this CSS snippet just below the _header_ in the Markdown file:
-
-```
-<style>
-    .md-sidebar--secondary {
-        order: 0;
-    }
-</style>
+.md-sidebar--secondary {
+  order: 0;
+}
+/* Moves the Table of contents sidebar to the left */
 ```
 
 # 4. Banner background image on main page (`docs/index.md`)
 
-Recall that the main page `docs/index.md` is generated via a Markdown template, HTML template, and Python script. To change the background image in the banner, one needs to edit the HTML template for the banner: `docs/assets/home.html`. 
+Recall that the main page `docs/index.md` is generated via a Markdown template, HTML template, and Python script.
 
-The banner is selected randomly from a set of possible images using a small embedded Javascript script at the end of the file:
+The banner is selected randomly from a set of possible images using a small Javascript script located at `docs/js/banner_img.js`:
 
-```
-<script>
+``` javascript
+document.addEventListener('DOMContentLoaded', function() {
     // Array of image paths
     var images = [
         {path: 'img/banners/IMG_1445.jpg', position: 'center 25%'}, 
@@ -101,25 +96,22 @@ The banner is selected randomly from a set of possible images using a small embe
         {path: 'img/banners/IMG_7402-HDR.jpg', position: 'center 50%'},
         {path: 'img/banners/IMG_7404.jpg', position: 'center 50%'}
     ];
-    
-    // Generate a random index
+
     var index = Math.floor(Math.random() * images.length);
-    
-    // Select an image path
     var image = images[index];
-    
-    // Set the background image
     var banner = document.querySelector('.banner-row-container');
-    banner.style.backgroundImage = 'url(' + image.path + ')';
-    banner.style.backgroundPosition = image.position;
-</script>
+    if(banner) { // Safety check
+        banner.style.backgroundImage = 'url(' + image.path + ')';
+        banner.style.backgroundPosition = image.position;
+    }
+});
 ```
 
 Note the `position: 'center N%` that has been applied to each image to make it appear nicely. This was done manually by trial and error.
 
 ## Default background image if JavaScript is disabled
 
-In the case that Javascript is disabled, a default background image is set in the `<style>` section. Specifically in the `.banner-row-container` class. To edit the default image, simply edit the path set in the `background-image:` attribute to another file:
+In the case that Javascript is disabled, a default background image is set in `docs/css/banner.css`. Specifically in the `.banner-row-container` class. To edit the default image, simply edit the path set in the `background-image:` attribute to another file:
 
 ```
 .banner-row-container {
@@ -139,7 +131,7 @@ The Material for mkdocs theme is already mostly responsive and changes styles an
 
 ## `@media` tags explained
 
-CSS `@media` tags are used to **conditionally change styles based on the dimensions of the screen or window** for specified HTML elements. This allows for responsive web design. These are used frequently in `docs/stylesheets/extra.css`, so this section gives a general explanation of how they are used, and a few specific examples for the site are provided in the subsequent sections.
+CSS `@media` tags are used to **conditionally change styles based on the dimensions of the screen or window** for specified HTML elements. This allows for responsive web design. These are used frequently in `docs/css/extra.css`, so this section gives a general explanation of how they are used, and a few specific examples for the site are provided in the subsequent sections.
 
 For any website element, styles are applied based on its *class* or *id*. For example, a div element may be of class `example`, written in the HTML as:
 
@@ -173,7 +165,7 @@ All styles not changed in the `@media` tag will retain their default settings.
 
 ## Main content width
 
-The default styles set the main content width to 80%, suitable for large screens. This can be found in `docs/stylesheets/extra.css`:
+The default styles set the main content width to 80%, suitable for large screens. This can be found in `docs/css/extra.css`:
 
 ```
 .md-main__inner { 
