@@ -44,7 +44,7 @@ Markdown files can contain embedded HTML, and some of this HTML breaks the markd
 </span>
 ```
 
-📝 Note: While most HTML seems to break the markdown icon syntax (`:icon-path:`), `<span>` doesn't seem to, so it still works to do `<span>:icon-path: Some other content you want to style or something</span>`.
+> 📝 Note: While most HTML seems to break the markdown icon syntax (`:icon-path:`), `<span>` doesn't seem to, so it still works to do `<span>:icon-path: Some other content you want to style or something</span>`.
 
 ### Specifying icons in the footer
 
