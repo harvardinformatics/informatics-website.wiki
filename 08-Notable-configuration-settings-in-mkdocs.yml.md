@@ -7,7 +7,7 @@
 | `- navigation.tabs.sticky` under `theme: features:` | Ensures that the navigation banner links stay at the top of the page while scrolling.      |
 | `favicon: img/Icon_bw.png` under `theme:`    | Sets the image that appears next to the site name in a browser's tab.                             |
 | `logo: img/fas-shield-logo.png` under `theme:` | Sets the image that appears next to the site name in the upper left of each page.               |
-| Under `hooks:`                               | All the custom scripts that will be run when the page is built.                                   |
+| ~~Under `hooks:`~~                             | ~~All the custom scripts that will be run when the page is built.~~                             |
 | Under `extra: social:`                       | The links and associated icons that will appear in the footer of each page.                       |
 | `home_cover_image: img/Icon_bw.png`          | The logo that will appear in the banner on the main page (currently DISABLED in `docs/assets/home.html`). |
 | `home_tagline: FAS Informatics`              | The main title text that will appear in the banner on the main page.                              |
