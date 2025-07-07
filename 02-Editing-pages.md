@@ -38,15 +38,19 @@ If the page has a separated level 1 header (`# This is a level 1 header`), then 
 Authors may also be listed in the front-matter:
 
 ``` markdown
+---
 author: John Doe
+---
 ```
 
 or
 
 ``` markdown
+---
 authors:
     - John Doe
     - Jane Doe
+---
 ```
 
 This is useful if we want to add an author row to the page that displays the profile image and name (if there are fewer than 4 authors) of each author. To add the author row, make sure the authors are specified exactly as above in the markdown's front-matter, and then add this to the markdown page content:
@@ -66,10 +70,12 @@ The author row can be added anywhere in the page, but the best place is usually 
 By default, the header of the author row is **Author:** or **Authors:**. This can be changed by using the `author_header:` setting in the page's front-matter:
 
 ``` markdown
+---
 authors:
     - John Doe
     - Jane Doe
 author_header: Workshop developers
+---
 ```
 
 This will add the author row with the label **Workshop developers:**
@@ -77,6 +83,21 @@ This will add the author row with the label **Workshop developers:**
 ### Author row styles
 
 Author row styles can be edited in `docs/css/author-row.css`
+
+## Typical front-matter
+
+All together, a typical markdown front-matter section may look something like this:
+
+``` markdown
+---
+title: Biotips workshop day 4
+description: The Harvard FAS informatics group bioinformatics tips & tricks workshop (biotips). Day 4 includes more instruction on shell scripting and best practices for reproducibility.
+authors:
+    - Nathan Weeks
+    - Tim Sackton
+author_header: Workshop authors
+---
+```
 
 # Editing the About (home) page: `docs/index.md`
 
