@@ -159,6 +159,10 @@ Profile pages are generated on site build with the `mkdocs-gen-files` plugin usi
 
 By default, only the short blurb in a person's `data/people/people.json` entry under the `profile:` key is used as a bio on a profile page. However, any markdown formatted text can be used instead by placing a file named `firstname-lastname.md` in the `data/people/bios/` folder (*e.g.* `data/people/bios/gregg-thomas.md`). If this file exists, the text and markdown formatting from it will be used instead of the blurb from the .json file.
 
+## Adding files
+
+If you have files you'd like to link to (*e.g.* a CV or paper), place them in `docs/people/files/`.
+
 # Editing the Previous Events page: `docs/events-workshops/previous-events.md`
 
 The previous events page tracks all of our past workshops and events. The lists of events are stored as .csv files in `data/previous-events/<year>.csv`
