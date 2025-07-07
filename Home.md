@@ -8,10 +8,10 @@ This is a description of the structure of the site directory and the contents of
 
 | Folder/file  | Description |
 |--------------|-------------|
-| `data/`      | This contains various .json files that contain site data for the Resources and About (home) page. When the page is built, several .csv files are also placed here to be turned into Markdown tables. |
-| `docs/`      | This folder contains the Markdown pages used by MkDocs to generate the site. The structure of files and folders in this directory should directly mirror that of the navigation of the website set-up in the main `mkdocs.yml` config file. There are some extra folders (*e.g.* `assets/` and `stylesheets/`) that are not directly related to the structure of the site that will be explained later. |
-| `scripts/`   | Python scripts that read data from the .json files in `data/` and generate HTML that is inserted into Markdown templates for the Resources and About pages. This occurs automatically when the site is built via the `hooks:` setting in `mkdocs.yaml`. |
-| `templates/` | Markdown templates for the Resources, Resource tag tables, and About pages. |
+| `data/`      | This contains various .json and .csv files that contain site data for the Resources, About (home), Profile, Previous events, and Glossary pages. When the page is built, the data in these files is read and placed in the appropriate pages. |
+| `docs/`      | This folder contains the Markdown pages used by MkDocs to generate the site. The structure of files and folders in this directory should directly mirror that of the navigation of the website set-up in the main `mkdocs.yml` config file. There are some extra folders (*e.g.* `assets/` and `css/`) that are not directly related to the structure of the site that will be explained later. |
+| `scripts/`   | Python scripts that read data from the .json and .csv files in `data/` and generate HTML that is inserted into Markdown templates for the About, profile, and tags pages. This occurs automatically when the site is built via the `mkdocs-gen-files` and `mkdocs-macros` plugins. This folder also contains `macros.py` which holds the code run by the `mkdocs-macros` plugin. |
+| `templates/` | Markdown and HTML templates for the About page and profile cards and pages. |
 | `mkdocs.yml` | This is the main configuration file for MkDocs and includes parameters relating to website navigation, style, and even some content. See comments within the file. |
 
 # Table of contents
