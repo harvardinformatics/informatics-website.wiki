@@ -1,13 +1,13 @@
 To edit the site and its content, first clone the repository locally as you would any other repository. Then you will need to install the `mkdocs-material` package in a Python virtual environment so that the page can be built and served on a local web server.
 
-**1. One-time only** Initialize a virtual environment in the `informatics-website` directory:
+**0. One-time only** Initialize a virtual environment in the `informatics-website` directory:
 
 ```
 cd informatics-website
 python -m venv venv
 ```
 
-1. Make sure you are in the `informatics-website` directory and start the virtual environment. This step alone differs based on operating system:
+**1. Make sure you are in the `informatics-website` directory and start the virtual environment.** This step alone differs based on operating system:
 
 Unix/Mac:
 
@@ -43,7 +43,7 @@ These all need to be installed before building the site. This can be done with:
 pip install -r requirements.txt
 ```
 
-2. Start the local server:
+**2. Start the local server:**
 
 ```
 mkdocs serve
