@@ -8,6 +8,7 @@ In most cases, editing the content of a page simply means editing the Markdown f
 - Profile pages
 - Tag pages
 - `events-workshops/previous-events.md`
+- Publications lists on `research/index.md`
 - `workshops/` (see [[Workshops as submodules|03-Workshops-as-submodules]] for more info)
 
 These files all rely in some way on data in the `data/` folder, a template in the `templates/` folder, or a Python script in the `scripts/` folder to read the data and write corresponding HTML.
@@ -182,5 +183,50 @@ To add an event, simply open the appropriate year file in your favorite text edi
 | Programming & Pizza | `:fontawesome-solid-pizza-slice:` |
 
 There is also some custom CSS at the bottom of the page to disable some of the MkDocs table formatting and add some custom formatting. You can generally ignore this.
+
+# Publication lists on `research/index.md`
+
+To edit the project summaries, simply edit the markdown file.
+
+The publication lists are rendered by a macro in `scripts/macros.py` (render_publications). In the markdown, place the following where you want the list to be rendered:
+
+``` markdown
+{{ render_publications("<project-name>") }}
+```
+
+Valid project names as of 07.11.2025 are:
+
+```
+project_list = ["annotation", "worm-genomes", "parasitic-plant", "moa", "scrna-methods", 
+                "axolotls", "scrna-ecology", "tube-worms", "transcriptome-assembly",
+                "rnaseq-assessment", "scrub-jay", "coalescent-processes", "snparcher",
+                "phyloacc", "convergent-comparative", "rotifers", "peak-calling", 
+                "proteomics"]
+```
+
+## Adding a publication
+
+The publication data itself is stored in and Endnote library in `data/publications/fasifx-pubs.enl`. To add a publication, open the library. **If this is your first time opening the library you must activate the BibTeX style**:
+
+1. Activate the BibTeX style for exporting: Tools > Output Styles > Open Style Manager, check the box next to "BibTeX Export", close Style Manager.
+2. Change the library's style to BibTeX export: Tools > Output Styles > Click "BibTeX Export".
+
+Add the reference:
+
+1. Add a reference to the library via Endnote's built-in search or import.
+2. 🚨**Important: Edit the reference so that the *Keywords* entry contains the keyword `project:<project-name>`. Save the reference.**
+
+And export to a BibTeX file:
+
+1. Select all references in the library (ctrl+a).
+2. Export to BibTeX format: File > Export, ensure "Output Style" is "BibTeX Export", change name to `fasifx-pubs.bib`, click "Save".
+
+The updated BibTeX file will now automatically be read by the macro the next time the site is built.
+
+⚠️ **If you add a reference for a *new* project, you must also add the project name to the list in `scripts/macros.py`**
+
+> ⚠️ We mark current (bold text) and former (grad cap icon) group members in author lists so it is necessary to cross-reference author names in references with those in `data/people/people.json`. However, author names may be inconsistent between references. To account for this, we have added a `bibtex-names` entry for every person in `people.json`. If the reference you add has a different format for anyone's name, simply add it to that person's `bibtex-names` list.
+
+
 
 
