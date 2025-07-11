@@ -16,12 +16,12 @@ We'll explain these files more below, but first some notes about standard parts 
 
 ## Titles and descriptions
 
-Markdown pages should have front-matter describing them. This front-matter may also be used for other parts of the page build. The most basic info should be a page **title**, but a short **description** should also be provided for search engine optimization and social cards (forthcoming).
+Markdown pages should have front-matter describing them. This front-matter may also be used for other parts of the page build. The most basic info should be a page **title**, but a short **description** should also be provided for search engine optimization and [[social cards|08-Notable-configuration-settings-in-mkdocs.yml#social-cards]].
 
 ``` markdown
 ---
-title: Page title
-description: This page has some content related to various things
+title: "Short page title"
+description: "This page has some content related to various things"
 ---
 ```
 
@@ -30,6 +30,7 @@ Here, the value of the title will be used as:
 1. The level 1 header for the page
 2. Replacement of the group name in the navigation banner as the site scrolls
 3. The title of the browser window or tab
+4. The main text on the page's [[social card|08-Notable-configuration-settings-in-mkdocs.yml#social-cards]]
 
 If the page has a separated level 1 header (`# This is a level 1 header`), then that will be used instead as the level 1 header, but the value of the `title:` in the front-matter will still be used in the navigation banner and tab or window.
 
