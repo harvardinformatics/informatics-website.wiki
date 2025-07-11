@@ -43,6 +43,8 @@ These all need to be installed before building the site. This can be done with:
 pip install -r requirements.txt
 ```
 
+**Windows only:** Windows users also need to install the appropriate GTK libraries to install other dependencies to render [[social cards|08-Notable-configuration-settings-in-mkdocs.yml#social-cards]]. This is done by manually running the [GTK+ for Windows Runtime Environment Installer](https://github.com/tschoonj/GTK-for-Windows-Runtime-Environment-Installer). Just get the executable from the latest release of that repo and install with all defaults, then restart your terminal.
+
 **2. Start the local server:**
 
 ```
