@@ -33,6 +33,7 @@ mkdocs-jupyter==0.24.7
 mkdocs-macros-plugin>=1.3.7
 mkdocs-git-revision-date-localized-plugin==1.3.0
 mkdocs-gen-files>=0.5.0
+bibtexparser>=1.4.3
 ```
 
 Note that `mkdocs-material` requires Python 3.8+ and it may be a good idea to update `pip` before installing.
@@ -58,3 +59,24 @@ INFO    -  [10:30:46] Serving on http://127.0.0.1:8000/
 ```
 
 Just copy the URL you see into your browser and hit Enter and you should see the site! All changes made to any files in the `docs/` folder, or any changes to the configuration file `mkdocs.yml` will automatically rebuild and refresh the site. Changes made to other files, for example .json files in `data/`, Markdown templates in `templates/`, or generator scripts in `scripts/`, will require you to manually re-trigger a site build by editing a file in the `docs/` folder (or *e.g.* just adding a space somewhere in `mkdocs.yml` and saving).
+
+## Debugging on mobile
+
+You can also start the server to be viewed from other devices on your network, including mobile devices.
+
+1. Lookup your computer's IP address with `ipconfig` or `ifconfig`.
+
+2. Start the server at a particular address:
+
+
+```
+mkdocs serve -a 0.0.0.0:8000
+```
+
+3. Once the server starts, allow Python to accept incoming connections from the network in your firewall.
+
+⚠️ **Only do this on trusted private networks.**
+
+4. On the other device on your network, in the browser go to `http://<your computer's ip address>:8000`.
+
+The site should be visible and rebuild as you develop.
