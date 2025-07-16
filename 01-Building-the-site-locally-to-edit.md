@@ -1,13 +1,13 @@
 To edit the site and its content, first clone the repository locally as you would any other repository. Then you will need to install the `mkdocs-material` package in a Python virtual environment so that the page can be built and served on a local web server.
 
-**0. One-time only** Initialize a virtual environment in the `informatics-website` directory:
+## **0. One-time only** Initialize a virtual environment in the `informatics-website` directory:
 
 ```
 cd informatics-website
 python -m venv venv
 ```
 
-**1. Make sure you are in the `informatics-website` directory and start the virtual environment.** This step alone differs based on operating system:
+## **1. Make sure you are in the `informatics-website` directory and start the virtual environment.** This step alone differs based on operating system:
 
 Unix/Mac:
 
@@ -21,7 +21,7 @@ Windows:
 .\venv\Scripts\activate.bat
 ```
 
-**1.5. One-time only**, Install mkdocs-material and necessary plugins:
+## **1.5. One-time only**, Install mkdocs-material and necessary plugins:
 
 We use several plugins to build the site:
 
@@ -34,6 +34,7 @@ mkdocs-macros-plugin>=1.3.7
 mkdocs-git-revision-date-localized-plugin==1.3.0
 mkdocs-gen-files>=0.5.0
 bibtexparser>=1.4.3
+notebook>=7.4.4
 ```
 
 Note that `mkdocs-material` requires Python 3.8+ and it may be a good idea to update `pip` before installing.
@@ -44,9 +45,48 @@ These all need to be installed before building the site. This can be done with:
 pip install -r requirements.txt
 ```
 
-**Windows only:** Windows users also need to install the appropriate GTK libraries to install other dependencies to render [[social cards|08-Notable-configuration-settings-in-mkdocs.yml#social-cards]]. This is done by manually running the [GTK+ for Windows Runtime Environment Installer](https://github.com/tschoonj/GTK-for-Windows-Runtime-Environment-Installer). Just get the executable from the latest release of that repo and install with all defaults, then restart your terminal.
+### Cairo libraries for social cards plugin
 
-**2. Start the local server:**
+The [[social cards|08-Notable-configuration-settings-in-mkdocs.yml#social-cards]] plugin (`social`) uses the `mkdocs-material[imaging]` plugin, which installs `cairosvg` to generate the social card images. However, this does not install the associated cairo libraries.
+
+#### Easiest solution: disable the `social` plugin for local builds
+
+Unless you're actively developing the social cards, you can just disable the `social` plugin by un-commenting the `enabled: false` line in `mkdocs.yml`:
+
+``` yaml
+  - social:
+      # enabled: false # SOCIAL PLUGIN: Uncomment to disable for local builds
+      cards_layout_options:
+        background_color: "#F3F4F4" 
+        color: "#a51c30"
+        font_family: Open Sans
+```
+
+This should disable the generation of the social cards.
+
+If you do need to generate the social cards locally, you may need to do one of the following.
+
+#### Windows: Install cairo libraries
+
+Windows can install the appropriate GTK libraries to install other dependencies to render [[social cards|08-Notable-configuration-settings-in-mkdocs.yml#social-cards]]. This is done by manually running the [GTK+ for Windows Runtime Environment Installer](https://github.com/tschoonj/GTK-for-Windows-Runtime-Environment-Installer). Just get the executable from the latest release of that repo and install with all defaults, then restart your terminal.
+
+#### macOS: Install cairo libraries
+
+Mac users will have to first install cairo:
+
+``` bash
+brew install cairo
+```
+
+And then add the path to the libraries to the appropriate environment variable:
+
+``` bash
+export DYLD_LIBRARY_PATH=$(brew --prefix cairo)/lib:$DYLD_LIBRARY_PATH
+```
+
+You may also want to add this line to your shell profile so you don't have to bind it each time.
+
+## **2. Start the local server:**
 
 ```
 mkdocs serve
