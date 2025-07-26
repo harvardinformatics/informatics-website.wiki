@@ -230,12 +230,7 @@ The updated BibTeX file will now automatically be read by the macro the next tim
 
 # Jupyter notebooks
 
-Because the [`mkdocs-jupyter`](https://pypi.org/project/mkdocs-jupyter/) plugin lacks some functionality when converting jupyter notebooks to html, we have switched to using the native `jupyter nbconvert` command to convert to markdown which is then rendered to html by mkdocs. This is done through a **hook** script, `scripts/jupyter_convert.py`, which is run automatically prior to site building. The hook is specified in `mkdocs.yml` as:
-
-``` yaml
-hooks:
-  - scripts/jupyter_convert.py 
-```
+Because the [`mkdocs-jupyter`](https://pypi.org/project/mkdocs-jupyter/) plugin lacks some functionality when converting jupyter notebooks to HTML, we have switched to using the native `jupyter nbconvert` command to convert to markdown which is then rendered to HTML by mkdocs. This is done through a GitHub action in the `python-intensive` submodule. This action runs the `jupyter_convert.py` script, which does the actual conversions, whenever there is a push action and the notebook files or the script itself has changes committed. The action is located at `docs/workshops/python-intensive/.github/workflows/nbconvert.yml` and the script is located at `docs/workshops/python-intensive/.github/scripts/jupyter_convert.py`.
 
 The specific functions that `mkdocs-jupyter` lacked that are important for us are:
 
@@ -245,7 +240,7 @@ The specific functions that `mkdocs-jupyter` lacked that are important for us ar
 The `jupyter_convert.py` script does the following to accommodate these needs:
 
 1. For each file specified, first convert to regular markdown with `jupyter nbconvert`. 
-2. Then edit the markdown to include other information, such as front matter, image and alt-text, and styles.
+2. Then edit the markdown to include other information, such as front matter, image alt-texts, link formatting, and styles.
 
 Currently, the only jupyter notebooks rendered on the site are in the `docs/workshops/python-intensive/`. There are 6 notebooks. `jupyter_convert.py` has hardcoded information about each file stored in a dictionary that can be edited. For example:
 
