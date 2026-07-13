@@ -228,6 +228,24 @@ The updated BibTeX file will now automatically be read by the macro the next tim
 
 > ⚠️ We mark current (bold text) and former (grad cap icon) group members in author lists so it is necessary to cross-reference author names in references with those in `data/people/people.json`. However, author names may be inconsistent between references. To account for this, we have added a `bibtex-names` entry for every person in `people.json`. If the reference you add has a different format for anyone's name, simply add it to that person's `bibtex-names` list.
 
+# Scheduled banners
+
+Schedule banners appear at the top of every page. One use for these is to announce when support may be limited, such as during University recesses.
+
+To edit the **content** of the banners, edit `data/scheduled-banners/banners.json`. In the json, each entry corresponds to a scheduled banner and has the following keys:
+
+| Field | Meaning |
+|---|---|
+| `id` | Unique string. Used as the dismiss key in localStorage — change it to reset anyone who already dismissed that banner. |
+| `enabled` | `true`/`false` — quick on/off switch without touching dates. |
+| `dismissable` | `true`/`false` — whether visitors get a close (×) button. If `true`, once dismissed it won't reappear for that visitor. |
+| `start` / `end` | `"YYYY-MM-DD"`, inclusive. Compared against the visitor's local date. |
+| `html` | The banner text (basic HTML allowed, e.g. `<strong>`, `<a>`). |
+
+To edit the **styles** of the banners, edit the scheduled banners section in `docs/css/banner.css`.
+
+**Implementation notes:** `data/scheduled-banners/banners.json` is read at build time by `scripts/scheduled_banners_generator.py` (via the `gen-files` plugin) and baked into `window.SCHEDULED_BANNERS`. `docs/js/scheduled_banner.js` reads that on every page load, checks it against the visitor's current date, and inserts any matching banner above the header — no template edits needed. Styles live in `docs/css/banner.css`.
+
 # Jupyter notebooks
 
 Because the [`mkdocs-jupyter`](https://pypi.org/project/mkdocs-jupyter/) plugin lacks some functionality when converting jupyter notebooks to HTML, we have switched to using the native `jupyter nbconvert` command to convert to markdown which is then rendered to HTML by mkdocs. This is done through a GitHub action in the `python-intensive` submodule. This action runs the `jupyter_convert.py` script, which does the actual conversions, whenever there is a push action and the notebook files or the script itself has changes committed. The action is located at `docs/workshops/python-intensive/.github/workflows/nbconvert.yml` and the script is located at `docs/workshops/python-intensive/.github/scripts/jupyter_convert.py`.
